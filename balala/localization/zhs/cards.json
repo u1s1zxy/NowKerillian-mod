@@ -1,0 +1,46 @@
+{
+  "BALALA_CARD_KERILLIAN_STRIKE.title": "精灵打击",
+  "BALALA_CARD_KERILLIAN_STRIKE.description": "造成 {Damage:diff()} 点伤害。",
+  "BALALA_CARD_KERILLIAN_STRIKE.smartDescription": "造成 {Damage:diff()} 点伤害。",
+  "BALALA_CARD_KERILLIAN_DEFEND.title": "精灵防御",
+  "BALALA_CARD_KERILLIAN_DEFEND.description": "获得 {Block:diff()} 点格挡。",
+  "BALALA_CARD_KERILLIAN_DEFEND.smartDescription": "获得 {Block:diff()} 点格挡。",
+  "BALALA_CARD_DEFECT_GIFT.title": "给鸡煲的礼物",
+  "BALALA_CARD_DEFECT_GIFT.description": "造成 {Damage:diff()} 点伤害。",
+  
+  "BALALA_CARD_PUSH_ATTACK.title": "推搡反击",
+  "BALALA_CARD_PUSH_ATTACK.description": "消耗1点体力，获得 {Block:diff()} 点格挡，下一张攻击牌费用-1。",
+  "BALALA_CARD_SWORD_AND_DAGGER_GUARD.title": "剑匕招架",
+  "BALALA_CARD_SWORD_AND_DAGGER_GUARD.description": "消耗1点体力，获得 {Block:diff()} 点格挡。若每回合打出的招架牌小于1张，本牌的费用变为0。",
+  
+  "BALALA_CARD_SWORD_AND_DAGGER_L1.title": "剑匕轻击一型",
+  "BALALA_CARD_SWORD_AND_DAGGER_L1.description": "造成 {Damage:diff()} 点伤害，生成[gold]{IfUpgraded:show:剑匕轻击二型+|剑匕轻击二型}[/gold]。",
+  "BALALA_CARD_SWORD_AND_DAGGER_L2.title": "剑匕轻击二型",
+  "BALALA_CARD_SWORD_AND_DAGGER_L2.description": "造成 {Damage:diff()} 点伤害，生成[gold]{IfUpgraded:show:剑匕轻击三型+|剑匕轻击三型}[/gold]。",
+  "BALALA_CARD_SWORD_AND_DAGGER_L3.title": "剑匕轻击三型",
+  "BALALA_CARD_SWORD_AND_DAGGER_L3.description": "造成 {Damage:diff()} 点伤害，生成[gold]{IfUpgraded:show:剑匕轻击四型+|剑匕轻击四型}[/gold]。",
+  "BALALA_CARD_SWORD_AND_DAGGER_L4.title": "剑匕轻击四型",
+  "BALALA_CARD_SWORD_AND_DAGGER_L4.description": "造成 {Damage:diff()} 点伤害。",
+  
+  "BALALA_CARD_SWORD_AND_DAGGER_H1.title": "剑匕重击一型",
+  "BALALA_CARD_SWORD_AND_DAGGER_H1.description": "造成 {Damage:diff()} 点伤害，生成[gold]{IfUpgraded:show:剑匕重击二型+|剑匕重击二型}[/gold]。",
+  "BALALA_CARD_SWORD_AND_DAGGER_H2.title": "剑匕重击二型",
+  "BALALA_CARD_SWORD_AND_DAGGER_H2.description": "造成 {Damage:diff()} 点伤害。",
+  
+  "BALALA_CARD_CHARGED_SHORTBOW_SHOT.title": "短弓蓄射",
+  "BALALA_CARD_CHARGED_SHORTBOW_SHOT.description": "消耗2发备弹，生成 {Cards} 张.[gold]蓄矢[/gold]。",
+  "BALALA_CARD_CHARGED_LONGBOW_SHOT.title": "长弓蓄射",
+  "BALALA_CARD_CHARGED_LONGBOW_SHOT.description": "消耗1发备弹，生成 {Cards} 张[gold]蓄矢+[/gold]。",
+  "BALALA_CARD_DRAWN_ARROW.title": "蓄矢",
+  "BALALA_CARD_DRAWN_ARROW.description": "造成 {Damage:diff()} 点伤害。",
+
+  "BALALA_CARD_SWIFT_SHORTBOW_SHOT.title": "短弓速射",
+  "BALALA_CARD_SWIFT_SHORTBOW_SHOT.description": "消耗2发备弹，生成 {Cards} 张[gold]飞镞[/gold]。",
+  "BALALA_CARD_SWIFT_LONGBOW_SHOT.title": "长弓点射",
+  "BALALA_CARD_SWIFT_LONGBOW_SHOT.description": "消耗1发备弹，生成 {Cards} 张[gold]飞镞+[/gold]。",
+  "BALALA_CARD_SWIFT_ARROW.title": "飞镞",
+  "BALALA_CARD_SWIFT_ARROW.description": "造成 {Damage:diff()} 点伤害。",
+
+  "BALALA_CARD_INCREASED_POWER.title": "力量强化",
+  "BALALA_CARD_INCREASED_POWER.description": "你造成的攻击伤害+15%。"
+}

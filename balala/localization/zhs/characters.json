@@ -1,0 +1,21 @@
+{
+  "BALALA_CHARACTER_KERILLIAN.aromaPrinciple": "[sine][blue]新的旅程，从一份干净模板开始。[/blue][/sine]",
+  "BALALA_CHARACTER_KERILLIAN.banter.alive.endTurnPing": "回合结束。",
+  "BALALA_CHARACTER_KERILLIAN.banter.dead.endTurnPing": "我先撤退。",
+  "BALALA_CHARACTER_KERILLIAN.cardsModifierDescription": "模板角色的卡牌现在会出现在奖励和商店中。",
+  "BALALA_CHARACTER_KERILLIAN.cardsModifierTitle": "模板卡牌",
+  "BALALA_CHARACTER_KERILLIAN.defeatMessage": "模板还需要继续调整。",
+  "BALALA_CHARACTER_KERILLIAN.description": "虔诚的精灵，受亚空间的影响来到高塔，暂时遗忘了精纯的战斗技巧。\n复制模板后，把这里替换成你的角色设定。",
+  "BALALA_CHARACTER_KERILLIAN.eventDeathPrevention": "模板角色继续坚持。",
+  "BALALA_CHARACTER_KERILLIAN.flavor": "一份干净的模板，等待被改造成新的冒险。",
+  "BALALA_CHARACTER_KERILLIAN.goldMonologue": "这些金币足够开始测试。",
+  "BALALA_CHARACTER_KERILLIAN.possessiveAdjective": "他的",
+  "BALALA_CHARACTER_KERILLIAN.pronounObject": "他",
+  "BALALA_CHARACTER_KERILLIAN.pronounPossessive": "他的",
+  "BALALA_CHARACTER_KERILLIAN.pronounSubject": "他",
+  "BALALA_CHARACTER_KERILLIAN.selectMessage": "模板角色准备就绪。",
+  "BALALA_CHARACTER_KERILLIAN.title": "凯瑞莲",
+  "BALALA_CHARACTER_KERILLIAN.titleObject": "凯瑞莲",
+  "BALALA_CHARACTER_KERILLIAN.unlockText": "用[pink]{Prerequisite}[/pink]进行一局游戏来解锁这个角色。",
+  "BALALA_CHARACTER_KERILLIAN.victoryMessage": "模板验证完成。"
+}

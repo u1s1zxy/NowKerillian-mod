@@ -1,0 +1,21 @@
+{
+  "BALALA_CHARACTER_KERILLIAN.aromaPrinciple": "[sine][blue]ba[/blue][/sine]",
+  "BALALA_CHARACTER_KERILLIAN.banter.alive.endTurnPing": "ba",
+  "BALALA_CHARACTER_KERILLIAN.banter.dead.endTurnPing": "ba",
+  "BALALA_CHARACTER_KERILLIAN.cardsModifierDescription": "ba",
+  "BALALA_CHARACTER_KERILLIAN.cardsModifierTitle": "ba",
+  "BALALA_CHARACTER_KERILLIAN.defeatMessage": "ba",
+  "BALALA_CHARACTER_KERILLIAN.description": "ba\nba",
+  "BALALA_CHARACTER_KERILLIAN.eventDeathPrevention": "ba",
+  "BALALA_CHARACTER_KERILLIAN.flavor": "ba",
+  "BALALA_CHARACTER_KERILLIAN.goldMonologue": "ba",
+  "BALALA_CHARACTER_KERILLIAN.possessiveAdjective": "ba",
+  "BALALA_CHARACTER_KERILLIAN.pronounObject": "ba",
+  "BALALA_CHARACTER_KERILLIAN.pronounPossessive": "ba",
+  "BALALA_CHARACTER_KERILLIAN.pronounSubject": "ba",
+  "BALALA_CHARACTER_KERILLIAN.selectMessage": "ba",
+  "BALALA_CHARACTER_KERILLIAN.title": "ba",
+  "BALALA_CHARACTER_KERILLIAN.titleObject": "ba",
+  "BALALA_CHARACTER_KERILLIAN.unlockText": "ba[pink]{Prerequisite}[/pink]ba",
+  "BALALA_CHARACTER_KERILLIAN.victoryMessage": "ba"
+}

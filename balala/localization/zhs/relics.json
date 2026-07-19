@@ -1,0 +1,16 @@
+{
+  "BALALA_RELIC_KERILLIAN_RELIC.title": "凯瑞莲的遗物",
+  "BALALA_RELIC_KERILLIAN_RELIC.description": "每回合开始时，抽[blue]{Cards}[/blue]张牌。",
+  "BALALA_RELIC_KERILLIAN_RELIC.flavor": "一个用于验证模板工程的示例遗物。",
+  
+  "BALALA_RELIC_AMARANTOS_FLOWER.title": "不凋之花",
+  "BALALA_RELIC_AMARANTOS_FLOWER.description": "半血以下时，每5回合回复[blue]3[/blue]点生命。",
+  "BALALA_RELIC_AMARANTOS_FLOWER.flavor": "莲姐的仁慈。",
+  
+  "BALALA_RELIC_AMMO_RESERVE.title": "备弹储备",
+  "BALALA_RELIC_AMMO_RESERVE.description": "你还有计数器数值的弹药，弹药小于消耗值时无法打出对应卡牌。",
+  "BALALA_RELIC_AMMO_RESERVE.flavor": "富则火力覆盖。",
+  "BALALA_RELIC_STAMINA.title": "体力",
+  "BALALA_RELIC_STAMINA.description": "你还有计数器数值的体力，体力小于消耗值时无法打出对应卡牌。",
+  "BALALA_RELIC_STAMINA.flavor": "请合理分配。"
+}

@@ -1,0 +1,152 @@
+<Project Sdk="Godot.NET.Sdk/4.5.1">
+    <Import Project=".\local.props" Condition="Exists('.\local.props')"/>
+    <Import Project=".\Sts2PathDiscovery.props"/>
+
+    <!-- ============ Mod 名称常量 ============ -->
+    <PropertyGroup>
+        <ModName>balala</ModName>
+        <!-- 如果 ModName 还是空的（即没有任何地方给过值），就取项目名作为默认值 -->
+        <ModName Condition="'$(ModName)' == ''">$(MSBuildProjectName)</ModName>
+    </PropertyGroup>
+
+    <!-- ============ 编译与语言设置 ============ -->
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <LangVersion>13.0</LangVersion>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>true</ImplicitUsings>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <EnableDynamicLoading>true</EnableDynamicLoading>
+        <RootNamespace>$(ModName)</RootNamespace>
+        <AppOutputBase>$(MSBuildProjectDirectory)\</AppOutputBase>
+        <DefaultItemExcludes>packages/**</DefaultItemExcludes>
+        <UseIncrementalBuild>false</UseIncrementalBuild>
+        <MSBuildDisableNodeReuse>true</MSBuildDisableNodeReuse>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+        <Optimize>false</Optimize>
+        <DebugType>portable</DebugType>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+        <Optimize>true</Optimize>
+        <DebugType>none</DebugType>
+        <PathMap>$(AppOutputBase)=.\</PathMap>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <NoWarn>$(NoWarn);MSB3270;CS0436;STS001</NoWarn>
+    </PropertyGroup>
+
+    <!-- ============ 游戏本体引用 ============ -->
+    <ItemGroup>
+        <Reference Include="0Harmony">
+            <HintPath>$(Sts2DataDir)/0Harmony.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="sts2">
+            <HintPath>$(Sts2DataDir)/sts2.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="Steamworks.NET">
+            <HintPath>$(Sts2DataDir)/Steamworks.NET.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+    </ItemGroup>
+
+    <!-- ============ NuGet 工具包 ============ -->
+    <ItemGroup>
+        <PackageReference Include="Krafs.Publicizer" Version="2.2.1" PrivateAssets="all"/>
+        <PackageReference Include="Nothing.STS2RitsuLib.ModAnalyzers" Version="*" PrivateAssets="all"/>
+        <PackageReference Include="STS2.RitsuLib" Version="*" GeneratePathProperty="true"/>
+    </ItemGroup>
+
+    <!-- 公开化游戏核心程序集 -->
+    <ItemGroup>
+        <Publicize Include="sts2" IncludeVirtualMembers="false" IncludeCompilerGeneratedMembers="false"/>
+    </ItemGroup>
+
+    <!-- ============ Godot 资源管理 ============ -->
+    <ItemGroup>
+        <!-- 排除 Godot、IDE 和构建输出目录 -->
+        <Compile Remove=".godot/**;.idea/**;.vs/**;bin/**;obj/**"/>
+        <EmbeddedResource Remove=".godot/**;.idea/**;.vs/**;bin/**;obj/**"/>
+        <None Remove=".godot/**;.idea/**;.vs/**;bin/**;obj/**"/>
+
+        <!-- 本地化文本供分析器使用 -->
+        <AdditionalFiles Include="$(ModName)/localization/**/*.json"/>
+
+        <!-- 将整个 Mod 资源目录从编译中排除，但作为内容包含 -->
+        <Compile Remove="$(ModName)/**"/>
+        <EmbeddedResource Remove="$(ModName)/**"/>
+        <None Include="$(ModName)/**"/>
+
+        <!-- 必须包含的项目文件 -->
+        <None Include="$(ModName).json" CopyToOutputDirectory="PreserveNewest" />
+        <None Include="project.godot"/>
+        <None Include="export_presets.cfg"/>
+        <None Include=".gitignore"/>
+        <None Include="local.props.template"/>
+        <None Include="Sts2PathDiscovery.props"/>
+        <None Include="local.props" Condition="Exists('local.props')" Pack="false" CopyToOutputDirectory="Never"/>
+    </ItemGroup>
+
+    <!-- 保证 IDE 中显示标准资源文件夹（可选，不影响编译） -->
+    <ItemGroup>
+        <Folder Include="$(ModName)\images\cards\"/>
+        <Folder Include="$(ModName)\images\characters\"/>
+        <Folder Include="$(ModName)\images\relics\"/>
+        <Folder Include="$(ModName)\scenes\characters\"/>
+    </ItemGroup>
+
+    <!-- ============ 构建流程：发布时复制并导出 ============ -->
+    <Target Name="SyncManifestDependencies" BeforeTargets="Publish"
+            Condition="'$(DesignTimeBuild)' != 'true' and '$(PkgSTS2_RitsuLib)' != ''">
+        <PropertyGroup>
+            <RitsuLibVersion>$([System.IO.Path]::GetFileName('$(PkgSTS2_RitsuLib)'))</RitsuLibVersion>
+            <ManifestFile>$(MSBuildProjectDirectory)\$(ModName).json</ManifestFile>
+        </PropertyGroup>
+        <PropertyGroup>
+            <_Json>$([System.IO.File]::ReadAllText('$(ManifestFile)'))</_Json>
+            <_HasVersion>$([System.Text.RegularExpressions.Regex]::IsMatch('$(_Json)', '(?s)&quot;id&quot;\s*:\s*&quot;STS2-RitsuLib&quot;.*?&quot;version&quot;\s*:\s*&quot;([^&quot;]+)&quot;'))</_HasVersion>
+            <_CurrentVersion Condition="'$(_HasVersion)' == 'True'">$([System.Text.RegularExpressions.Regex]::Replace('$(_Json)', '(?s).*?&quot;id&quot;\s*:\s*&quot;STS2-RitsuLib&quot;.*?&quot;version&quot;\s*:\s*&quot;([^&quot;]+)&quot;.*', '$1'))</_CurrentVersion>
+            <_NeedsUpdate>false</_NeedsUpdate>
+            <_NeedsUpdate Condition="'$(_CurrentVersion)' != '' and '$(_CurrentVersion)' != '$(RitsuLibVersion)'">true</_NeedsUpdate>
+        </PropertyGroup>
+        <Error Condition="'$(_HasVersion)' != 'True'"
+               Text="Could not find dependencies[STS2-RitsuLib].version in '$(ManifestFile)'."/>
+        <Message Importance="High" Condition="'$(_NeedsUpdate)' == 'true'"
+                 Text="Sync STS2-RitsuLib manifest dependency: $(_CurrentVersion) -> $(RitsuLibVersion)"/>
+        <Message Importance="Low" Condition="'$(_NeedsUpdate)' != 'true'"
+                 Text="STS2-RitsuLib manifest dependency already matches $(RitsuLibVersion)."/>
+        <PropertyGroup Condition="'$(_NeedsUpdate)' == 'true'">
+            <_Pattern>(?s)(&quot;STS2-RitsuLib&quot;.*?&quot;version&quot;\s*:\s*&quot;)[^&quot;]+(&quot;)</_Pattern>
+            <_Replacement>${1}$(RitsuLibVersion)${2}</_Replacement>
+            <_Updated>$([System.Text.RegularExpressions.Regex]::Replace('$(_Json)', '$(_Pattern)', '$(_Replacement)'))</_Updated>
+        </PropertyGroup>
+        <ItemGroup Condition="'$(_NeedsUpdate)' == 'true'">
+            <_Lines Include="$([System.Text.RegularExpressions.Regex]::Split('$(_Updated)', '\\r?\\n'))"/>
+        </ItemGroup>
+        <WriteLinesToFile Condition="'$(_NeedsUpdate)' == 'true'"
+                          File="$(ManifestFile)" Lines="@(_Lines)" Overwrite="true"/>
+    </Target>
+
+    <Target Name="CopyToModsFolderOnPublish" AfterTargets="Publish">
+        <Message Text="Copying .dll and manifest to mods folder." Importance="high" />
+        <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModsPath)$(ModName)/" />
+        <Copy SourceFiles="$(ModName).json" DestinationFolder="$(ModsPath)$(ModName)/" />
+    </Target>
+
+    <Target Name="GodotPublish" AfterTargets="Publish"
+            Condition="'$(RunPckExport)' != 'false' and '$(GodotExe)' != '' and Exists('$(GodotExe)') and '$(IsInnerGodotExport)' != 'true'">
+        <Message Text="Exporting Godot .pck to mods folder" Importance="high"/>
+        <Exec Command="&quot;$(GodotExe)&quot; --headless --export-pack &quot;Windows Desktop&quot; &quot;$(ModsPath)$(ModName)/$(ModName).pck&quot;"
+              EnvironmentVariables="IsInnerGodotExport=true;MSBUILDDISABLENODEREUSE=1"
+              ContinueOnError="WarnAndContinue"/>
+    </Target>
+
+    <Target Name="GodotPublishSkipped" AfterTargets="Publish"
+            Condition="'$(RunPckExport)' == 'false' or '$(GodotExe)' == '' or !Exists('$(GodotExe)')">
+        <Message Text="Skipping Godot .pck export (RunPckExport='$(RunPckExport)', GodotExe='$(GodotExe)'). Set GodotExe in local.props — see local.props.template." Importance="high"/>
+    </Target>
+</Project>
